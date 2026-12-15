@@ -108,6 +108,84 @@ label(c, 13, 271, 'Prepared by:', 9, 'Helvetica-Bold')
 line(c, 38, 272, 95, 272, 0.5)
 label(c, 107, 271, 'Designated by:', 9, 'Helvetica-Bold')
 line(c, 135, 272, 197, 272, 0.5)
+label(c, 13, 282, 'PATIENT ACKNOWLEDGEMENT', 8.5, 'Helvetica-Bold', NAVY)
+label(c, 62, 282, 'I acknowledge receipt of this invoice.', 8.5)
+label(c, 13, 291, 'Patient signature / thumbprint:', 8, 'Helvetica-Bold')
+line(c, 54, 292, 130, 292, 0.5)
+label(c, 145, 291, 'Date:', 8, 'Helvetica-Bold')
+line(c, 155, 292, 197, 292, 0.5)
 c.showPage()
 c.save()
 print(OUT)
+
+# Matching blank receipt with the same facility identity, navy and pale-blue accents.
+RECEIPT = ROOT / 'bcm' / 'invoice' / 'BCM-Blank-Receipt-A4.pdf'
+r = canvas.Canvas(str(RECEIPT), pagesize=A4, pageCompression=1)
+r.setTitle('Bactimed Community Medical Centre (BCM) - Blank Receipt')
+r.setAuthor('Bactimed Community Medical Centre (BCM)')
+r.setSubject('Blank receipt template with patient acknowledgement')
+center(r, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', NAVY)
+center(r, 105, 20, 'Bussabala Village, Makindye Branch', 9.5, 'Helvetica')
+center(r, 105, 25, 'Mabirizi Complex, L4, Rm 18 & 19, Kampala Branch', 9.5, 'Helvetica')
+center(r, 105, 30, 'Tel: 0788 323 815  /  0754 132 715', 9.5, 'Helvetica')
+line(r, 13, 35, 197, 35, 1, NAVY)
+
+label(r, 13, 46, 'Receipt No:', 9, 'Helvetica-Bold')
+line(r, 33, 47, 75, 47)
+center(r, 105, 47, 'RECEIPT', 18, 'Helvetica-Bold', NAVY)
+label(r, 146, 46, 'Date:', 9, 'Helvetica-Bold')
+line(r, 157, 47, 197, 47)
+
+# Patient identity and cross-reference to the related invoice.
+box(r, 13, 53, 184, 32)
+line(r, 50, 53, 50, 85)
+for i, name in enumerate(('Patient Name', 'Address', 'Contact No.', 'Invoice No.')):
+    if i:
+        line(r, 13, 53 + i * 8, 197, 53 + i * 8, 0.4)
+    label(r, 16, 58.5 + i * 8, name, 9, 'Helvetica-Bold')
+
+# Receipt itemization: description, quantity and amount paid per item.
+top, hdr, row_h, rows = 91, 8, 8, 10
+bottom = top + hdr + row_h * rows
+box(r, 13, top, 184, bottom - top)
+r.setFillColor(PALE)
+r.rect(13 * mm, y(top + hdr), 184 * mm, hdr * mm, stroke=0, fill=1)
+box(r, 13, top, 184, bottom - top)
+line(r, 13, top + hdr, 197, top + hdr, 0.7)
+for x in (24, 132, 155):
+    line(r, x, top, x, bottom, 0.5)
+for i in range(1, rows):
+    line(r, 13, top + hdr + i * row_h, 197, top + hdr + i * row_h, 0.35)
+for x, text in ((18.5, 'SR'), (78, 'DESCRIPTION'), (143.5, 'QTY'), (176, 'AMOUNT')):
+    center(r, x, top + 5.5, text, 8.5, 'Helvetica-Bold', NAVY)
+
+# Payment summary blanks allow full or partial payment receipts.
+summary_top = bottom + 3
+for i, text in enumerate(('INVOICE TOTAL', 'AMOUNT RECEIVED', 'BALANCE DUE')):
+    row_top = summary_top + i * 6.5
+    box(r, 126, row_top, 71, 6.5)
+    line(r, 162, row_top, 162, row_top + 6.5)
+    center(r, 144, row_top + 4.4, text, 7.3, 'Helvetica-Bold')
+label(r, 13, 195, 'Payment method:', 9, 'Helvetica-Bold')
+label(r, 44, 195, 'Cash  [  ]    Mobile money  [  ]    Bank  [  ]    Other  [  ]', 8.5)
+label(r, 13, 207, 'Amount in words:', 9, 'Helvetica-Bold')
+line(r, 43, 208, 197, 208, 0.5)
+
+# Patient confirmation area, explicitly linked to both documents.
+box(r, 13, 220, 184, 43, fill=colors.white, stroke=NAVY)
+r.setFillColor(NAVY)
+r.rect(13 * mm, y(228), 184 * mm, 8 * mm, stroke=0, fill=1)
+label(r, 17, 225, 'PATIENT ACKNOWLEDGEMENT', 9, 'Helvetica-Bold', colors.white)
+label(r, 17, 235, 'I acknowledge receipt of this receipt and the related invoice, and confirm', 8.5)
+label(r, 17, 241, 'the payment details recorded above.', 8.5)
+label(r, 17, 254, 'Patient signature / thumbprint:', 8, 'Helvetica-Bold')
+line(r, 58, 255, 139, 255, 0.5)
+label(r, 151, 254, 'Date:', 8, 'Helvetica-Bold')
+line(r, 161, 255, 193, 255, 0.5)
+label(r, 13, 277, 'Received by:', 9, 'Helvetica-Bold')
+line(r, 36, 278, 112, 278, 0.5)
+label(r, 126, 277, 'Authorized signature:', 9, 'Helvetica-Bold')
+line(r, 161, 278, 197, 278, 0.5)
+r.showPage()
+r.save()
+print(RECEIPT)
