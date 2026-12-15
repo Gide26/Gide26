@@ -50,14 +50,16 @@ def box(c, x, top, width, height, fill=None, stroke=BLACK):
 
 
 c = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-c.setTitle('BCM Medical Centre - Blank Invoice')
-c.setAuthor('BCM Medical Centre')
+c.setTitle('Bactimed Community Medical Centre (BCM) - Blank Invoice')
+c.setAuthor('Bactimed Community Medical Centre (BCM)')
 c.setSubject('Blank invoice template for handwritten completion')
 
-# Facility header: the branch name and phone numbers are from the clinic's artwork.
-center(c, 105, 18, 'BCM MEDICAL CENTRE', 20, 'Helvetica-Bold', NAVY)
-center(c, 105, 25, 'BUSSABALA', 10, 'Helvetica-Bold', NAVY)
-center(c, 105, 31, 'Tel: 0788 323 815  /  0754 132 715', 10, 'Helvetica')
+# Facility name and both addresses are taken from the supplied medical form.
+# Retain the invoice's existing telephone numbers; the photograph lists a different first number.
+center(c, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', NAVY)
+center(c, 105, 20, 'Bussabala Village, Makindye Branch', 9.5, 'Helvetica')
+center(c, 105, 25, 'Mabirizi Complex, L4, Rm 18 & 19, Kampala Branch', 9.5, 'Helvetica')
+center(c, 105, 30, 'Tel: 0788 323 815  /  0754 132 715', 9.5, 'Helvetica')
 line(c, 13, 35, 197, 35, 1, NAVY)
 
 # Document number and date are intentionally blank.
