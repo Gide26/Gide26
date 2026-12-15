@@ -14,6 +14,8 @@ OUT = ROOT / 'bcm' / 'invoice' / 'BCM-Blank-Invoice-A4.pdf'
 OUT.parent.mkdir(parents=True, exist_ok=True)
 W, H = A4
 NAVY = colors.HexColor('#16233F')
+BRAND_BLUE = colors.HexColor('#0000EA')
+ACCENT_RED = colors.HexColor('#E51C23')
 PALE = colors.HexColor('#EEF2F6')
 BLACK = colors.HexColor('#141A22')
 
@@ -56,7 +58,7 @@ c.setSubject('Blank invoice template for handwritten completion')
 
 # Facility name and both addresses are taken from the supplied medical form.
 # Retain the invoice's existing telephone numbers; the photograph lists a different first number.
-center(c, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', NAVY)
+center(c, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', BRAND_BLUE)
 center(c, 105, 20, 'Bussabala Village, Makindye Branch', 9.5, 'Helvetica')
 center(c, 105, 25, 'Mabirizi Complex, L4, Rm 18 & 19, Kampala Branch', 9.5, 'Helvetica')
 center(c, 105, 30, 'Tel: 0788 323 815  /  0754 132 715', 9.5, 'Helvetica')
@@ -65,7 +67,7 @@ line(c, 13, 35, 197, 35, 1, NAVY)
 # Document number and date are intentionally blank.
 label(c, 13, 46, 'No:', 9, 'Helvetica-Bold')
 line(c, 20, 47, 62, 47)
-center(c, 105, 47, 'INVOICE', 18, 'Helvetica-Bold', NAVY)
+center(c, 105, 47, 'INVOICE', 18, 'Helvetica-Bold', ACCENT_RED)
 label(c, 146, 46, 'Date:', 9, 'Helvetica-Bold')
 line(c, 157, 47, 197, 47)
 
@@ -124,7 +126,7 @@ r = canvas.Canvas(str(RECEIPT), pagesize=A4, pageCompression=1)
 r.setTitle('Bactimed Community Medical Centre (BCM) - Blank Receipt')
 r.setAuthor('Bactimed Community Medical Centre (BCM)')
 r.setSubject('Blank receipt template with patient acknowledgement')
-center(r, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', NAVY)
+center(r, 105, 14, 'BACTIMED COMMUNITY MEDICAL CENTRE (BCM)', 17, 'Helvetica-Bold', BRAND_BLUE)
 center(r, 105, 20, 'Bussabala Village, Makindye Branch', 9.5, 'Helvetica')
 center(r, 105, 25, 'Mabirizi Complex, L4, Rm 18 & 19, Kampala Branch', 9.5, 'Helvetica')
 center(r, 105, 30, 'Tel: 0788 323 815  /  0754 132 715', 9.5, 'Helvetica')
@@ -132,7 +134,7 @@ line(r, 13, 35, 197, 35, 1, NAVY)
 
 label(r, 13, 46, 'Receipt No:', 9, 'Helvetica-Bold')
 line(r, 33, 47, 75, 47)
-center(r, 105, 47, 'RECEIPT', 18, 'Helvetica-Bold', NAVY)
+center(r, 105, 47, 'RECEIPT', 18, 'Helvetica-Bold', ACCENT_RED)
 label(r, 146, 46, 'Date:', 9, 'Helvetica-Bold')
 line(r, 157, 47, 197, 47)
 
