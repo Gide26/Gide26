@@ -30,9 +30,9 @@ ART = OUT / "print"
 PREV = OUT / "previews"
 DOCS = OUT / "schedules"
 CACHE = ROOT / "source" / ".work" / "bcm_redblue_photos"
-BLUE = colors.HexColor("#0000EA")
-RED = colors.HexColor("#E51C23")
-PALE = colors.HexColor("#EDF2FA")
+BLUE = colors.HexColor("#0C2C5D")
+RED = colors.HexColor("#C02125")
+PALE = colors.HexColor("#A3D4E2")
 WHITE = colors.white
 INK = colors.HexColor("#18233B")
 BLEED = 10.0
@@ -407,7 +407,7 @@ def write_index():
             pdf=f"print/door-{d['n']}/{p['id']}-{p['w_cm']:g}x{p['h_cm']:g}cm.pdf"
             cards.append(f'<article><a href="{pdf}"><img src="{img}" alt="{p["service"]}"></a><b>{p["id"]} · {p["service"]}</b><small>Door {d["n"]} · {p["w_cm"]:g} × {p["h_cm"]:g} cm</small></article>')
     html='''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCM Red & Blue Door Stickers</title><style>
-body{margin:0;background:#f5f7fb;color:#18233b;font:15px/1.45 Arial,sans-serif}header{background:#0000ea;color:white;padding:32px 6vw;border-bottom:7px solid #e51c23}h1{margin:0 0 8px}main{padding:28px 5vw}.door{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}article{background:white;padding:10px;border:1px solid #d8dfec}img{width:100%;height:auto;display:block;margin-bottom:8px}small{display:block;color:#58677e;margin-top:4px}a{color:#0000ea}footer{padding:22px 6vw;border-top:1px solid #cbd4e2}
+body{margin:0;background:#f3f4f6;color:#18233b;font:15px/1.45 Arial,sans-serif}header{background:#0c2c5d;color:white;padding:32px 6vw;border-bottom:7px solid #c02125}h1{margin:0 0 8px}main{padding:28px 5vw}.door{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}article{background:white;padding:10px;border:1px solid #a3d4e2}img{width:100%;height:auto;display:block;margin-bottom:8px}small{display:block;color:#58677e;margin-top:4px}a{color:#0c2c5d}footer{padding:22px 6vw;border-top:1px solid #a3d4e2}
 </style></head><body><header><h1>BCM · Red & Blue Sticker Set</h1><div>24 measured panels · individual print PDFs · exact finished trim sizes listed per panel</div></header><main>'''
     for d in DOORS:
         html+=f'<section class="door"><h2>Door {d["n"]}</h2><p>{d["film"]} · {len(d["built"])} panels · <a href="BCM-Red-Blue-Door-{d["n"]}-Panels.pdf">combined door proof</a> · <a href="schedules/BCM-Red-Blue-Door-{d["n"]}-Schedule.pdf">schedule</a></p><div class="grid">'
@@ -431,7 +431,7 @@ def write_readme():
             rows.append(f"| {p['id']} | {p['service']} | {p['w_cm']:g} × {p['h_cm']:g} cm | {content} | {src} |")
     text='''# BCM Medical Centre — red/blue door sticker set
 
-This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES, listing major surgeries, minor surgeries and C-section deliveries; Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
+This colourway follows the client's supplied BCM sticker reference: navy (#0C2C5D), red (#C02125), pale blue (#A3D4E2), white and light grey (#F3F4F6). The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES, listing major surgeries, minor surgeries and C-section deliveries; Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
 
 Finished measurements below are the client's **width × length/height** values, not inferred from the former panes. The print PDFs include 10 mm bleed and a 20 mm slug, carried over as an artwork allowance; **confirm required bleed, crop marks and film handling with the printer/installer before production**. No file should be scaled to fit another size. Door 3 remains opaque white vinyl; Doors 1, 2 and 4 remain one-way vision film.
 
