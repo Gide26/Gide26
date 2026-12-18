@@ -53,6 +53,10 @@ P.PHOTOS.update({
     "ai_family_planning": {"asset": "AI-03", "src": "ai-family-planning.jpg", "id": "AI",
         "creator": "AI-generated", "px": (768, 1376), "title": "Fictional family planning consultation",
         "use": "Family planning", "ai_generated": True},
+    "ai_csection": {"asset": "AI-04", "src": "ai-c-section.jpg", "id": "AI",
+        "creator": "AI-generated", "px": Image.open(ROOT / "assets" / "photos" / "ai-c-section.jpg").size,
+        "title": "Fictional C-section delivery scene", "use": "C-section deliveries",
+        "ai_generated": True},
 })
 P.CACHE_DIR = str(CACHE)
 
@@ -67,7 +71,7 @@ DOORS = [
     ]},
     {"n": 2, "film": "ONE-WAY VISION FILM", "panels": [
         ("WELCOME", "reception", 35.0, 39.5),
-        ("MINOR SURGERY", "surgery", 32.5, 38.2),
+        ("SURGERIES", "surgery", 32.5, 38.2),
         ("OBS & GYN", "antenatal_consult", 35.0, 39.5),
         ("GENERAL OUTPATIENT", "consult_bp", 32.5, 38.2),
     ]},
@@ -75,7 +79,7 @@ DOORS = [
         ("ANTENATAL & POSTNATAL", "scan_obgyn", 20.0, 39.5),
         ("EYE SERVICES", "eye_exam", 18.0, 38.5),
         ("PAEDIATRICS", "paeds", 18.0, 38.5),
-        ("MINOR SURGERY", "surgery_tools", 20.0, 39.5),
+        ("C-SECTION", "ai_csection", 20.0, 39.5),
         ("ULTRASOUND", "scan_room", 18.0, 38.5),
         ("ENT", "ent_exam", 20.0, 39.0),
         ("INPATIENT CARE", "ward", 18.0, 38.5),
@@ -94,7 +98,8 @@ DOORS = [
 ]
 
 SUB = dict(old.SUB)
-SUB.update({"WELCOME": "OPEN 24 HOURS", "OUR SERVICES": "SERVICES OFFERED"})
+SUB.update({"WELCOME": "OPEN 24 HOURS", "OUR SERVICES": "SERVICES OFFERED",
+            "SURGERIES": "MAJOR AND MINOR SURGERIES", "C-SECTION": "DELIVERIES"})
 PHOTO_FOCUS = {
     "hiv": (0.50, 0.42), "tablets_hands": (0.50, 0.48), "malaria": (0.50, 0.55),
     "cbc": (0.50, 0.45), "reception": (0.52, 0.26), "surgery": (0.48, 0.58),
@@ -104,9 +109,9 @@ PHOTO_FOCUS = {
     "ward": (0.00, 0.55), "pharmacy_counter": (0.44, 0.46),
     "lab_scientist": (0.46, 0.46), "ai_orthopaedics": (0.50, 0.50),
     "ultrasound": (0.44, 0.72), "ai_family_planning": (0.50, 0.50),
-    "cbc_rack_2": (0.46, 0.50),
+    "ai_csection": (0.50, 0.50), "cbc_rack_2": (0.46, 0.50),
 }
-FIT = {"ai_orthopaedics", "ai_family_planning"}
+FIT = {"ai_orthopaedics", "ai_family_planning", "ai_csection"}
 
 
 def rgb(c):
@@ -425,7 +430,7 @@ def write_readme():
             rows.append(f"| {p['id']} | {p['service']} | {p['w_cm']:g} × {p['h_cm']:g} cm | {content} | {src} |")
     text='''# BCM Medical Centre — red/blue door sticker set
 
-This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, existing service assignments and photography subjects are retained. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
+This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES (major and minor), while Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
 
 Finished measurements below are the client's **width × length/height** values, not inferred from the former panes. The print PDFs include 10 mm bleed and a 20 mm slug, carried over as an artwork allowance; **confirm required bleed, crop marks and film handling with the printer/installer before production**. No file should be scaled to fit another size. Door 3 remains opaque white vinyl; Doors 1, 2 and 4 remain one-way vision film.
 
@@ -448,7 +453,7 @@ Panel counts and the current user-approved trim schedule:
 
 ## Photography and image rights
 
-Stock photographs remain the previously selected Pexels images; their IDs and creators are recorded panel by panel below. Pexels' standard free-use terms were used in the prior BCM package; reconfirm current licensing at print release. The Orthopaedics and Family Planning scenes are AI-generated at the client's prior request, depict fictional people, and are not Pexels images. They are proof-resolution; printer review or replacement with higher-resolution imagery is recommended. Some stock frames have an AI colour retouch noted in the source door package. The panel photographs are not BCM staff or patients.
+Stock photographs remain the previously selected Pexels images; their IDs and creators are recorded panel by panel below. Pexels' standard free-use terms were used in the prior BCM package; reconfirm current licensing at print release. The Orthopaedics, Family Planning and C-section scenes are AI-generated at the client's request, depict fictional people, and are not Pexels images. AI-04 (C-section) is 768 × 1376 px; have the printer review its output at the 20 × 39.5 cm trim before production. Some stock frames have an AI colour retouch noted in the source door package. The panel photographs are not BCM staff or patients.
 
 The 0788 323 815 / 0754 132 715 line is used on global panels 1–18; global panels 19–24 retain 0771 240 104 / 0754 132 715, per the client's established instruction. Check that this split still matches current panel numbering before print.
 

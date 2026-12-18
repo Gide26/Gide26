@@ -1,6 +1,6 @@
 # BCM Medical Centre — red/blue door sticker set
 
-This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, existing service assignments and photography subjects are retained. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
+This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES (major and minor), while Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
 
 Finished measurements below are the client's **width × length/height** values, not inferred from the former panes. The print PDFs include 10 mm bleed and a 20 mm slug, carried over as an artwork allowance; **confirm required bleed, crop marks and film handling with the printer/installer before production**. No file should be scaled to fit another size. Door 3 remains opaque white vinyl; Doors 1, 2 and 4 remain one-way vision film.
 
@@ -23,7 +23,7 @@ Panel counts and the current user-approved trim schedule:
 
 ## Photography and image rights
 
-Stock photographs remain the previously selected Pexels images; their IDs and creators are recorded panel by panel below. Pexels' standard free-use terms were used in the prior BCM package; reconfirm current licensing at print release. The Orthopaedics and Family Planning scenes are AI-generated at the client's prior request, depict fictional people, and are not Pexels images. They are proof-resolution; printer review or replacement with higher-resolution imagery is recommended. Some stock frames have an AI colour retouch noted in the source door package. The panel photographs are not BCM staff or patients.
+Stock photographs remain the previously selected Pexels images; their IDs and creators are recorded panel by panel below. Pexels' standard free-use terms were used in the prior BCM package; reconfirm current licensing at print release. The Orthopaedics, Family Planning and C-section scenes are AI-generated at the client's request, depict fictional people, and are not Pexels images. AI-04 (C-section) is 768 × 1376 px; have the printer review its output at the 20 × 39.5 cm trim before production. Some stock frames have an AI colour retouch noted in the source door package. The panel photographs are not BCM staff or patients.
 
 The 0788 323 815 / 0754 132 715 line is used on global panels 1–18; global panels 19–24 retain 0771 240 104 / 0754 132 715, per the client's established instruction. Check that this split still matches current panel numbering before print.
 
@@ -42,7 +42,7 @@ The 0788 323 815 / 0754 132 715 line is used on global panels 1–18; global pan
 | Panel | Service | Finished trim (W × H) | Image/content | Source |
 |---|---|---:|---|---|
 | D2-P1 | WELCOME | 35 × 39.5 cm | Receptionist assisting a patient at a modern reception desk | Cedric Fauntleroy · Pexels 4269206 |
-| D2-P2 | MINOR SURGERY | 32.5 × 38.2 cm | Surgical instruments laid out on a sterile table | Anna Shvets · Pexels 6291179 |
+| D2-P2 | SURGERIES | 32.5 × 38.2 cm | Surgical instruments laid out on a sterile table | Anna Shvets · Pexels 6291179 |
 | D2-P3 | OBS & GYN | 35 × 39.5 cm | Doctor consulting a pregnant patient | MART PRODUCTION · Pexels 7089401 |
 | D2-P4 | GENERAL OUTPATIENT | 32.5 × 38.2 cm | Nurse taking a blood pressure reading with a digital monitor | cottonbro studio · Pexels 5721672 |
 
@@ -53,7 +53,7 @@ The 0788 323 815 / 0754 132 715 line is used on global panels 1–18; global pan
 | D3-P1 | ANTENATAL & POSTNATAL | 20 × 39.5 cm | OB-GYN beside the ultrasound machine, scan on the monitor | MART PRODUCTION · Pexels 7089394 |
 | D3-P2 | EYE SERVICES | 18 × 38.5 cm | Eye examination on a vision testing instrument | Antoni Shkraba · Pexels 6749698 |
 | D3-P3 | PAEDIATRICS | 18 × 38.5 cm | Paediatrician examining a child with a stethoscope | Pavel Danilyuk · Pexels 5998457 |
-| D3-P4 | MINOR SURGERY | 20 × 39.5 cm | Surgical tools arranged on a sterile surface | Pavel Danilyuk · Pexels 7108125 |
+| D3-P4 | C-SECTION | 20 × 39.5 cm | Fictional C-section delivery scene | AI-generated: Fictional C-section delivery scene |
 | D3-P5 | ULTRASOUND | 18 × 38.5 cm | Clinician operating an ultrasound scanner in a clinic room | MART PRODUCTION · Pexels 7089041 |
 | D3-P6 | ENT | 20 × 39 cm | Otoscope examination of an ear | Karola G · Pexels 5206951 |
 | D3-P7 | INPATIENT CARE | 18 × 38.5 cm | Inpatient beds in a hospital room | Maxx Sas · Pexels 39128512 |
