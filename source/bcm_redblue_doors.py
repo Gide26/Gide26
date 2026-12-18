@@ -211,7 +211,7 @@ def draw_photo_panel(c, panel, bleed):
         BRAND.caps(c, margin, title_top - i * lead, line, cap, WHITE,
                    "Manrope-800", tracking=cap * 0.015, max_w=maxw)
     red_y = max(34.0, caption_h * 0.30)
-    c.setFillColor(RED); c.rect(margin, red_y, min(35.0, w * 0.22), 2.6, stroke=0, fill=1)
+    c.setFillColor(RED); c.rect(margin, red_y, min(120.0, w * 0.55), 7.5, stroke=0, fill=1)
     sub = SUB.get(svc, "HEALTH SERVICES")
     sub_cap = min(5.0, max(3.6, w * 0.024))
     BRAND.label(c, margin, red_y - 9.5, sub, sub_cap, PALE, "Inter-600", 0.25,
@@ -236,7 +236,7 @@ def draw_text_panel(c, panel, bleed):
         BRAND.caps(c, margin, title_y - i * cap * 1.1, line, cap, WHITE,
                    "Manrope-800", tracking=cap*.015, max_w=w-2*margin)
     c.setFillColor(RED); c.rect(margin, title_y - len(lines)*cap*1.1 - 8,
-                                min(38, w*.24), 3, stroke=0, fill=1)
+                                min(120.0, w*.55), 7.5, stroke=0, fill=1)
     sub = SUB.get(svc, "")
     BRAND.label(c, margin, title_y - len(lines)*cap*1.1 - 24, sub,
                 min(5.2, w*.025), PALE, "Inter-600", .25, max_w=w-2*margin)
