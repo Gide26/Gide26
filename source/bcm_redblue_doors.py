@@ -33,7 +33,6 @@ CACHE = ROOT / "source" / ".work" / "bcm_redblue_photos"
 BLUE = colors.HexColor("#16457D")
 RED = colors.HexColor("#C02125")
 PALE = colors.HexColor("#A3D4E2")
-LIGHT = colors.HexColor("#F3F4F6")
 WHITE = colors.white
 INK = colors.HexColor("#18233B")
 BLEED = 10.0
@@ -188,7 +187,7 @@ def draw_logo_plate(c, w, h):
 def draw_photo_panel(c, panel, bleed):
     w, h, svc, photo = panel["w"], panel["h"], panel["service"], panel["photo"]
     caption_h = h * 0.32
-    c.setFillColor(BLUE); c.rect(-bleed, -bleed, w + 2*bleed, h + 2*bleed, stroke=0, fill=1)
+    c.setFillColor(RED); c.rect(-bleed, -bleed, w + 2*bleed, h + 2*bleed, stroke=0, fill=1)
     if photo in FIT:
         path = contain_scene(photo, w, h - caption_h)
         c.drawImage(path, -bleed, caption_h, w + 2*bleed, h + bleed - caption_h)
@@ -198,7 +197,7 @@ def draw_photo_panel(c, panel, bleed):
         path = P.prepare(photo, w, h - caption_h, focus, dpi=dpi,
                          zoom=1.0, fit=False)
         c.drawImage(path, -bleed, caption_h, w + 2*bleed, h + bleed - caption_h)
-    c.setFillColor(BLUE); c.rect(-bleed, -bleed, w + 2*bleed, caption_h + bleed,
+    c.setFillColor(RED); c.rect(-bleed, -bleed, w + 2*bleed, caption_h + bleed,
                                   stroke=0, fill=1)
     draw_logo_plate(c, w, h)
     margin = min(11.0, w * 0.065)
@@ -208,50 +207,39 @@ def draw_photo_panel(c, panel, bleed):
     lead = cap * 1.08
     title_top = (caption_h - cap - 12.0 if len(lines) == 1
                  else caption_h - cap * 2.15 - 8.0)
-    title_bottom = title_top - (len(lines) - 1) * lead
-    band_bottom = max(0.0, title_bottom - cap * 0.28)
-    c.setFillColor(LIGHT)
-    c.rect(-bleed, band_bottom, w + 2*bleed, caption_h + bleed - band_bottom,
-           stroke=0, fill=1)
     for i, line in enumerate(lines):
-        BRAND.caps(c, margin, title_top - i * lead, line, cap, RED,
+        BRAND.caps(c, margin, title_top - i * lead, line, cap, WHITE,
                    "Manrope-800", tracking=cap * 0.015, max_w=maxw)
     red_y = max(25.0, caption_h * 0.30 - (len(lines) - 1) * lead)
-    c.setFillColor(RED); c.rect(margin, red_y, min(120.0, w * 0.55), 7.5, stroke=0, fill=1)
+    c.setFillColor(BLUE); c.rect(margin, red_y, min(120.0, w * 0.55), 7.5, stroke=0, fill=1)
     sub = SUB.get(svc, "HEALTH SERVICES")
     sub_cap = min(5.0, max(3.6, w * 0.024))
-    BRAND.label(c, margin, red_y - 9.5, sub, sub_cap, PALE, "Inter-600", 0.25,
+    BRAND.label(c, margin, red_y - 9.5, sub, sub_cap, WHITE, "Inter-600", 0.25,
                 max_w=maxw)
     BRAND.label(c, margin, 8.0, panel["tel"], min(3.5, w * 0.018), WHITE,
                 "Inter-500", 0.10)
-    BRAND.label(c, w - margin, 8.0, panel["id"], min(3.2, w * 0.016), PALE,
+    BRAND.label(c, w - margin, 8.0, panel["id"], min(3.2, w * 0.016), WHITE,
                 "Inter-500", 0.10, "right")
 
 
 def draw_text_panel(c, panel, bleed):
     w, h, svc = panel["w"], panel["h"], panel["service"]
-    c.setFillColor(BLUE); c.rect(-bleed, -bleed, w + 2*bleed, h + 2*bleed, stroke=0, fill=1)
-    # Brand plate at top and a simple red motif make directory/access panes part
+    c.setFillColor(RED); c.rect(-bleed, -bleed, w + 2*bleed, h + 2*bleed, stroke=0, fill=1)
+    # Brand plate at top and a blue motif make directory/access panes part
     # of the same system without inventing a service photograph.
     draw_logo_plate(c, w, h)
     margin = min(11.0, w * 0.065)
     cap = min(22.0, w * 0.10)
     lines, cap = wrap_fit(svc, w - 2*margin, cap, tracking=cap * .015)
     title_y = h - 112
-    title_bottom = title_y - (len(lines) - 1) * cap * 1.1
-    band_bottom = title_bottom - cap * .28
-    band_top = title_y + cap * .80
-    c.setFillColor(LIGHT)
-    c.rect(-bleed, band_bottom, w + 2*bleed, band_top - band_bottom,
-           stroke=0, fill=1)
     for i, line in enumerate(lines):
-        BRAND.caps(c, margin, title_y - i * cap * 1.1, line, cap, RED,
+        BRAND.caps(c, margin, title_y - i * cap * 1.1, line, cap, WHITE,
                    "Manrope-800", tracking=cap*.015, max_w=w-2*margin)
-    c.setFillColor(RED); c.rect(margin, title_y - len(lines)*cap*1.1 - 8,
+    c.setFillColor(BLUE); c.rect(margin, title_y - len(lines)*cap*1.1 - 8,
                                 min(120.0, w*.55), 7.5, stroke=0, fill=1)
     sub = SUB.get(svc, "")
     BRAND.label(c, margin, title_y - len(lines)*cap*1.1 - 24, sub,
-                min(5.2, w*.025), PALE, "Inter-600", .25, max_w=w-2*margin)
+                min(5.2, w*.025), WHITE, "Inter-600", .25, max_w=w-2*margin)
     if svc == "OUR SERVICES":
         items = old.SERVICES
         top = title_y - len(lines)*cap*1.1 - 43
@@ -263,19 +251,19 @@ def draw_text_panel(c, panel, bleed):
             col, row = divmod(idx, 8)
             x = margin + col * (col_w + col_gap)
             yy = top - row * line_h
-            c.setFillColor(RED); c.circle(x + 1.1, yy + 1.5, 0.9, stroke=0, fill=1)
+            c.setFillColor(BLUE); c.circle(x + 1.1, yy + 1.5, 0.9, stroke=0, fill=1)
             BRAND.label(c, x + 4, yy, item, fs, WHITE, "Inter-500", .03, max_w=col_w-4)
     elif svc == "OPEN 24 HOURS":
         items = old.OPEN24
         top = title_y - len(lines)*cap*1.1 - 52
         for idx, item in enumerate(items):
             yy = top - idx * 14
-            c.setFillColor(RED); c.circle(margin+2, yy+2, 1.6, stroke=0, fill=1)
+            c.setFillColor(BLUE); c.circle(margin+2, yy+2, 1.6, stroke=0, fill=1)
             BRAND.caps(c, margin+8, yy, item.upper(), 6.3, WHITE, "Inter-600", .1,
                        max_w=w-2*margin-8)
     BRAND.label(c, margin, 8.0, panel["tel"], min(3.5, w * .018), WHITE,
                 "Inter-500", 0.1)
-    BRAND.label(c, w-margin, 8.0, panel["id"], min(3.2, w*.016), PALE,
+    BRAND.label(c, w-margin, 8.0, panel["id"], min(3.2, w*.016), WHITE,
                 "Inter-500", .1, "right")
 
 
@@ -301,7 +289,7 @@ def make_pdf(panel, path):
     c.setTitle(f"{panel['id']} — {panel['service']} — {w:g} × {h:g} cm trim + bleed")
     c.setAuthor("Bactimed Community Medical Centre (BCM)")
     c.setSubject("BCM red and blue door sticker; trim size shown in slug")
-    c.setFillColor(BLUE); c.rect(0,0,pw*mm,ph*mm,stroke=0,fill=1)
+    c.setFillColor(RED); c.rect(0,0,pw*mm,ph*mm,stroke=0,fill=1)
     c.saveState(); c.translate(BLEED*mm,(BLEED+SLUG)*mm); c.scale(mm,mm)
     if panel["photo"]: draw_photo_panel(c,panel,BLEED)
     else: draw_text_panel(c,panel,BLEED)
@@ -381,7 +369,7 @@ def build_panels():
 def write_schedule(d):
     p=DOCS/f"BCM-Red-Blue-Door-{d['n']}-Schedule.pdf";p.parent.mkdir(parents=True,exist_ok=True)
     c=canvas.Canvas(str(p),pagesize=(210*mm,297*mm))
-    c.setFillColor(BLUE);c.rect(0,270*mm,210*mm,27*mm,stroke=0,fill=1)
+    c.setFillColor(RED);c.rect(0,270*mm,210*mm,27*mm,stroke=0,fill=1)
     c.setFillColor(WHITE);c.setFont('Helvetica-Bold',17)
     c.drawString(14*mm,285*mm,f"BCM · RED / BLUE · DOOR {d['n']}")
     c.setFont('Helvetica',8);c.drawString(14*mm,277*mm,d['film']+'  |  Finished trim sizes')
@@ -389,7 +377,7 @@ def write_schedule(d):
     y=255*mm
     for x,text in ((14,'PANEL'),(43,'SERVICE'),(123,'TRIM W × H'),(164,'IMAGE / CONTENT')):
         c.drawString(x*mm,y,text)
-    c.setStrokeColor(RED);c.setLineWidth(1);c.line(14*mm,(y-3*mm),196*mm,(y-3*mm))
+    c.setStrokeColor(BLUE);c.setLineWidth(1);c.line(14*mm,(y-3*mm),196*mm,(y-3*mm))
     y-=12*mm
     for p in d['built']:
         c.setFillColor(INK);c.setFont('Helvetica-Bold',8);c.drawString(14*mm,y,p['id'])
@@ -419,7 +407,7 @@ def write_index():
             pdf=f"print/door-{d['n']}/{p['id']}-{p['w_cm']:g}x{p['h_cm']:g}cm.pdf"
             cards.append(f'<article><a href="{pdf}"><img src="{img}" alt="{p["service"]}"></a><b>{p["id"]} · {p["service"]}</b><small>Door {d["n"]} · {p["w_cm"]:g} × {p["h_cm"]:g} cm</small></article>')
     html='''<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BCM Red & Blue Door Stickers</title><style>
-body{margin:0;background:#f3f4f6;color:#18233b;font:15px/1.45 Arial,sans-serif}header{background:#16457d;color:white;padding:32px 6vw;border-bottom:7px solid #c02125}h1{margin:0 0 8px}main{padding:28px 5vw}.door{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}article{background:white;padding:10px;border:1px solid #a3d4e2}img{width:100%;height:auto;display:block;margin-bottom:8px}small{display:block;color:#58677e;margin-top:4px}a{color:#16457d}footer{padding:22px 6vw;border-top:1px solid #a3d4e2}
+body{margin:0;background:#f3f4f6;color:#18233b;font:15px/1.45 Arial,sans-serif}header{background:#c02125;color:white;padding:32px 6vw;border-bottom:7px solid #16457d}h1{margin:0 0 8px}main{padding:28px 5vw}.door{margin:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}article{background:white;padding:10px;border:1px solid #a3d4e2}img{width:100%;height:auto;display:block;margin-bottom:8px}small{display:block;color:#58677e;margin-top:4px}a{color:#16457d}footer{padding:22px 6vw;border-top:1px solid #a3d4e2}
 </style></head><body><header><h1>BCM · Red & Blue Sticker Set</h1><div>24 measured panels · individual print PDFs · exact finished trim sizes listed per panel</div></header><main>'''
     for d in DOORS:
         html+=f'<section class="door"><h2>Door {d["n"]}</h2><p>{d["film"]} · {len(d["built"])} panels · <a href="BCM-Red-Blue-Door-{d["n"]}-Panels.pdf">combined door proof</a> · <a href="schedules/BCM-Red-Blue-Door-{d["n"]}-Schedule.pdf">schedule</a></p><div class="grid">'
@@ -443,7 +431,7 @@ def write_readme():
             rows.append(f"| {p['id']} | {p['service']} | {p['w_cm']:g} × {p['h_cm']:g} cm | {content} | {src} |")
     text='''# BCM Medical Centre — red/blue door sticker set
 
-This colourway follows the client's supplied BCM sticker reference, with a slightly brighter navy (#16457D), red (#C02125), pale blue (#A3D4E2), white and light grey (#F3F4F6). Service headings are red on a light-grey band for stronger red lettering and clear contrast. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES, listing major surgeries, minor surgeries and C-section deliveries; Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
+This colourway uses BCM-reference red (#C02125) as the main service-panel color, with white service lettering and small brighter-blue accents (#16457D), alongside the white logo plate and pale-blue brand details. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES, listing major surgeries, minor surgeries and C-section deliveries; Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
 
 Finished measurements below are the client's **width × length/height** values, not inferred from the former panes. The print PDFs include 10 mm bleed and a 20 mm slug, carried over as an artwork allowance; **confirm required bleed, crop marks and film handling with the printer/installer before production**. No file should be scaled to fit another size. Door 3 remains opaque white vinyl; Doors 1, 2 and 4 remain one-way vision film.
 
