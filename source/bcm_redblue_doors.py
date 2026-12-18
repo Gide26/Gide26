@@ -99,7 +99,8 @@ DOORS = [
 
 SUB = dict(old.SUB)
 SUB.update({"WELCOME": "OPEN 24 HOURS", "OUR SERVICES": "SERVICES OFFERED",
-            "SURGERIES": "MAJOR AND MINOR SURGERIES", "C-SECTION": "DELIVERIES"})
+            "SURGERIES": "MAJOR SURGERIES · MINOR SURGERIES · C-SECTION DELIVERIES",
+            "C-SECTION": "DELIVERIES"})
 PHOTO_FOCUS = {
     "hiv": (0.50, 0.42), "tablets_hands": (0.50, 0.48), "malaria": (0.50, 0.55),
     "cbc": (0.50, 0.45), "reception": (0.52, 0.26), "surgery": (0.48, 0.58),
@@ -430,7 +431,7 @@ def write_readme():
             rows.append(f"| {p['id']} | {p['service']} | {p['w_cm']:g} × {p['h_cm']:g} cm | {content} | {src} |")
     text='''# BCM Medical Centre — red/blue door sticker set
 
-This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES (major and minor), while Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
+This is a new colourway using the blue (#0000EA) and red (#E51C23) in the client's supplied invoice reference. The approved BCM identity, services and photo subjects are retained, with the user's requested surgery update: Door 2 P2 is SURGERIES, listing major surgeries, minor surgeries and C-section deliveries; Door 3 P4 is C-SECTION / DELIVERIES. Door 1 and Door 2 use the four panels the client selected; Doors 3 and 4 have eight panels each. The vector B monogram is a recreation from the earlier approved set; replace it only if BCM provides an official master artwork.
 
 Finished measurements below are the client's **width × length/height** values, not inferred from the former panes. The print PDFs include 10 mm bleed and a 20 mm slug, carried over as an artwork allowance; **confirm required bleed, crop marks and film handling with the printer/installer before production**. No file should be scaled to fit another size. Door 3 remains opaque white vinyl; Doors 1, 2 and 4 remain one-way vision film.
 
